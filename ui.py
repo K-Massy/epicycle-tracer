@@ -75,13 +75,13 @@ class Button:
 
 
 def create_arm_sliders(arms: list[dict]) -> list[dict]:
-    """アームのパラメータリストからUIスライダー群を一括生成する"""
+    """MODEボタン(y=12..44)と重ならないよう、開始位置を y=78 に下げて配置"""
     sliders = []
-    arm_gap = 185 if len(arms) >= 3 else 230
+    arm_gap = 180 if len(arms) >= 3 else 220
     for i, arm in enumerate(arms):
         color = ARM_COLORS[i % len(ARM_COLORS)]
-        base_y = 42 + i * arm_gap
+        base_y = 78 + i * arm_gap
         sliders.append({"arm_idx": i, "param": "r", "slider": Slider(PANEL_X + 25, base_y, 280, 0.0, 170.0, arm["r"], f"Arm {i+1} Radius (r)", accent_color=color)})
-        sliders.append({"arm_idx": i, "param": "omega", "slider": Slider(PANEL_X + 25, base_y + 46, 280, -9.0, 9.0, arm["omega"], f"Arm {i+1} Speed (w)", step=1.0, accent_color=color)})
-        sliders.append({"arm_idx": i, "param": "phi", "slider": Slider(PANEL_X + 25, base_y + 92, 280, 0.0, 2 * math.pi, arm["phi"], f"Arm {i+1} Phase (phi)", step=round(math.pi / 4, 2), accent_color=color)})
+        sliders.append({"arm_idx": i, "param": "omega", "slider": Slider(PANEL_X + 25, base_y + 45, 280, -9.0, 9.0, arm["omega"], f"Arm {i+1} Speed (w)", step=1.0, accent_color=color)})
+        sliders.append({"arm_idx": i, "param": "phi", "slider": Slider(PANEL_X + 25, base_y + 90, 280, 0.0, 2 * math.pi, arm["phi"], f"Arm {i+1} Phase (phi)", step=round(math.pi / 4, 2), accent_color=color)})
     return sliders
